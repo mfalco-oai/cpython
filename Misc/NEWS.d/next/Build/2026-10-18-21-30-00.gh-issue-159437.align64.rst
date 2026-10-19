@@ -1,0 +1,3 @@
+Request 64-byte function alignment by default for release builds on Linux
+and macOS when the compiler supports it. Builds optimized for size and
+explicit alignment settings are unaffected.

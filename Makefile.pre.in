@@ -127,8 +127,10 @@ LINKFORSHARED=	@LINKFORSHARED@
 ARFLAGS=	@ARFLAGS@
 # Extra C flags added for building the interpreter object files.
 CFLAGSFORSHARED=@CFLAGSFORSHARED@
+# Respect size optimizations and explicit alignment flags passed to make.
+PY_ALIGN_FUNCTIONS_CFLAGS=$(if $(filter -Os -Oz -falign-functions% -fno-align-functions,$(PY_CFLAGS) $(PY_CFLAGS_NODIST)),,@FUNCTION_ALIGNMENT_CFLAGS@)
 # C flags used for building the interpreter object files
-PY_STDMODULE_CFLAGS= $(PY_CFLAGS) $(PY_CFLAGS_NODIST) $(PY_CPPFLAGS) $(CFLAGSFORSHARED)
+PY_STDMODULE_CFLAGS= $(PY_CFLAGS) $(PY_CFLAGS_NODIST) $(PY_ALIGN_FUNCTIONS_CFLAGS) $(PY_CPPFLAGS) $(CFLAGSFORSHARED)
 PY_BUILTIN_MODULE_CFLAGS= $(PY_STDMODULE_CFLAGS) -DPy_BUILD_CORE_BUILTIN
 PY_CORE_CFLAGS=	$(PY_STDMODULE_CFLAGS) -DPy_BUILD_CORE
 # Linker flags used for building the interpreter object files

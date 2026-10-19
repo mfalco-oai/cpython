@@ -2669,6 +2669,17 @@ then
     esac
 fi
 
+AC_SUBST([FUNCTION_ALIGNMENT_CFLAGS], [""])
+case $host in
+  *-*-linux-android*) ;;
+  *-*-linux*|*-apple-darwin*)
+    if test "$Py_DEBUG" != true; then
+      AX_CHECK_COMPILE_FLAG([-falign-functions=64],
+        [FUNCTION_ALIGNMENT_CFLAGS="-falign-functions=64"], [], [-Werror])
+    fi
+    ;;
+esac
+
 # WASM flags
 AS_CASE([$ac_sys_system],
   [Emscripten], [
